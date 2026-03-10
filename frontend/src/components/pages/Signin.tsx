@@ -3,12 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { apiClient } from "@/lib/axios-instance";
 
 interface LoginResponse {
-  token: string;
   message: string;
-  user: {
-    id: number;
-    email: string;
-  };
+  token: string;
+  // user: {
+  //   id: number;
+  //   email: string;
+  // };
 }
 
 export function Signin() {
@@ -31,7 +31,7 @@ export function Signin() {
       });
 
       localStorage.setItem("token", response.data.token);
-      navigate("/");
+      navigate("/home");
     } catch {
       setErrorMessage("Login failed. Please check your credentials.");
     } finally {
@@ -40,7 +40,7 @@ export function Signin() {
   }
 
   return (
-    <section className="mx-auto max-w-md space-y-4">
+    <section className="mx-auto max-w-md space-y-4 mt-50 border p-10">
       <h1 className="text-2xl font-semibold">Login</h1>
 
       <input
