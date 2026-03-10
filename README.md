@@ -49,3 +49,4 @@ cd frontend
 bun install
 bun run dev
 ```
+# End-sem
